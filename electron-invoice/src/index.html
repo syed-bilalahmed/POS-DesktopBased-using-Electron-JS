@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luna House POS System - Invoice, Income & Expense</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h1>🏠 Luna House</h1>
+                <p style="font-size: 12px; margin: 5px 0 0 0; color: #888;">POS System</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" data-tab="invoice">
+                    <span class="icon">📄</span> Invoice
+                </a></li>
+                <li><a href="#" class="nav-link" data-tab="income">
+                    <span class="icon">💰</span> Income
+                </a></li>
+                <li><a href="#" class="nav-link" data-tab="expense">
+                    <span class="icon">💸</span> Expense
+                </a></li>
+                <li><a href="#" class="nav-link" data-tab="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Invoice Tab -->
+            <section id="invoice-tab" class="tab-content active">
+                <div class="section-header">
+                    <h2>Create Invoice</h2>
+                </div>
+                
+                <div class="invoice-container">
+                    <div class="invoice-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="invoiceNumber">Invoice Number</label>
+                                <input type="text" id="invoiceNumber" placeholder="INV-001">
+                            </div>
+                            <div class="form-group">
+                                <label for="invoiceDate">Date</label>
+                                <input type="date" id="invoiceDate">
+                            </div>
+                            <div class="form-group">
+                                <label for="billTo">Bill To (Customer Name)</label>
+                                <input type="text" id="billTo" placeholder="Customer Name">
+                            </div>
+                        </div>
+
+                        <div class="items-section">
+                            <h3>Invoice Items</h3>
+                            <table class="items-table">
+                                <thead>
+                                    <tr>
+                                        <th>Item Title</th>
+                                        <th>Description</th>
+                                        <th>Price</th>
+                                        <th>Quantity</th>
+                                        <th>Total</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="itemsBody">
+                                </tbody>
+                            </table>
+                            <button class="btn btn-secondary" id="addItemBtn">+ Add Item</button>
+                        </div>
+
+                        <div class="totals-section">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="subtotal">Subtotal</label>
+                                    <input type="text" id="subtotal" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="discount">Discount (%)</label>
+                                    <input type="number" id="discount" min="0" max="100" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="grandTotal">Grand Total</label>
+                                    <input type="text" id="grandTotal" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label for="notes">Notes</label>
+                                <textarea id="notes" rows="3" placeholder="Additional notes..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button class="btn btn-primary" id="saveBtn">Save Invoice</button>
+                            <button class="btn btn-secondary" id="printBtn">Print Invoice</button>
+                            <button class="btn btn-secondary" id="clearBtn">Clear Form</button>
+                        </div>
+
+                        <div id="invoiceMessage" class="message"></div>
+                    </div>
+                </div>
+
+                <!-- Invoice History -->
+                <div class="section-header" style="margin-top: 30px;">
+                    <h2>Invoice History</h2>
+                </div>
+                <div class="history-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Invoice #</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoiceHistoryBody">
+                            <tr><td colspan="5" class="text-center">No invoices yet</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Income Tab -->
+            <section id="income-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>Add Income</h2>
+                </div>
+
+                <div class="form-container">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="incomeDescription">Description</label>
+                            <input type="text" id="incomeDescription" placeholder="e.g., Sales, Service Income">
+                        </div>
+                        <div class="form-group">
+                            <label for="incomeAmount">Amount</label>
+                            <input type="number" id="incomeAmount" placeholder="0.00" min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="incomeCategory">Category</label>
+                            <select id="incomeCategory">
+                                <option value="">Select Category</option>
+                                <option value="Sales">Sales</option>
+                                <option value="Service">Service Income</option>
+                                <option value="Investment">Investment Returns</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="incomeDate">Date</label>
+                            <input type="date" id="incomeDate">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" id="addIncomeBtn">Add Income</button>
+                    <div id="incomeMessage" class="message"></div>
+                </div>
+
+                <!-- Income List -->
+                <div class="section-header" style="margin-top: 30px;">
+                    <h2>Income Records</h2>
+                </div>
+                <div class="history-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="incomeListBody">
+                            <tr><td colspan="5" class="text-center">No income records yet</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Expense Tab -->
+            <section id="expense-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>Add Expense</h2>
+                </div>
+
+                <div class="form-container">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expenseDescription">Description</label>
+                            <input type="text" id="expenseDescription" placeholder="e.g., Utilities, Rent">
+                        </div>
+                        <div class="form-group">
+                            <label for="expenseAmount">Amount</label>
+                            <input type="number" id="expenseAmount" placeholder="0.00" min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expenseCategory">Category</label>
+                            <select id="expenseCategory">
+                                <option value="">Select Category</option>
+                                <option value="Utilities">Utilities</option>
+                                <option value="Rent">Rent</option>
+                                <option value="Salary">Salary</option>
+                                <option value="Equipment">Equipment</option>
+                                <option value="Transportation">Transportation</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="expenseDate">Date</label>
+                            <input type="date" id="expenseDate">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" id="addExpenseBtn">Add Expense</button>
+                    <div id="expenseMessage" class="message"></div>
+                </div>
+
+                <!-- Expense List -->
+                <div class="section-header" style="margin-top: 30px;">
+                    <h2>Expense Records</h2>
+                </div>
+                <div class="history-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expenseListBody">
+                            <tr><td colspan="5" class="text-center">No expense records yet</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Dashboard Tab -->
+            <section id="dashboard-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>Financial Dashboard</h2>
+                </div>
+
+                <div class="dashboard">
+                    <div class="stat-card income-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-content">
+                            <h3>Total Income</h3>
+                            <p class="stat-value" id="totalIncomeDisplay">Rs.0.00</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card expense-card">
+                        <div class="stat-icon">💸</div>
+                        <div class="stat-content">
+                            <h3>Total Expense</h3>
+                            <p class="stat-value" id="totalExpenseDisplay">Rs.0.00</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card profit-card" id="profitCard">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-content">
+                            <h3>Profit/Loss</h3>
+                            <p class="stat-value" id="profitLossDisplay">Rs.0.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-header" style="margin-top: 30px;">
+                    <h2>Summary</h2>
+                </div>
+                <div class="summary-container">
+                    <div class="summary-item">
+                        <span>Total Income:</span>
+                        <strong id="summaryIncome">Rs.0.00</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Total Expense:</span>
+                        <strong id="summaryExpense">Rs.0.00</strong>
+                    </div>
+                    <div class="summary-item" id="summaryProfitItem">
+                        <span>Net Profit/Loss:</span>
+                        <strong id="summaryProfitLoss">Rs.0.00</strong>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" id="refreshDashboardBtn" style="margin-top: 20px;">Refresh Dashboard</button>
+            </section>
+        </main>
+    </div>
+
+    <!-- Print Template (Hidden) -->
+    <div id="printTemplate" style="display: none;">
+        <div class="invoice-print">
+            <div class="print-header">
+                <h1>🏠 LUNA HOUSE</h1>
+                <p style="font-size: 11px; margin: 2px 0;">POS Receipt</p>
+            </div>
+
+            <div class="print-details">
+                <div class="print-row">
+                    <div>
+                        <strong>Invoice #:</strong> <span id="printInvoiceNumber"></span>
+                    </div>
+                    <div>
+                        <strong>Date:</strong> <span id="printInvoiceDate"></span>
+                    </div>
+                </div>
+                <div class="print-row">
+                    <strong>Customer:</strong> <span id="printBillTo"></span>
+                </div>
+            </div>
+
+            <table class="print-items-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Qty</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="printItemsBody">
+                </tbody>
+            </table>
+
+            <div class="print-totals">
+                <div class="print-total-row">
+                    <span>Subtotal:</span>
+                    <span id="printSubtotal">Rs.0.00</span>
+                </div>
+                <div class="print-total-row">
+                    <span>Discount:</span>
+                    <span id="printDiscount">0%</span>
+                </div>
+                <div class="print-total-row grand">
+                    <span>Grand Total:</span>
+                    <span id="printGrandTotal">Rs.0.00</span>
+                </div>
+            </div>
+
+            <div class="print-notes" id="printNotesContainer" style="display: none;">
+                <strong>Notes:</strong>
+                <p id="printNotes"></p>
+            </div>
+
+            <!-- Payment Account Details -->
+            <div class="print-payment-section">
+                <strong>Payment Account:</strong>
+                <p style="margin: 2px 0; font-size: 11px;">
+                    Syed Bilal Ahmed<br>
+                    Easy Paisa: 03360606905
+                </p>
+            </div>
+
+            <div class="print-footer">
+                <p>Thank you for your business!</p>
+                <p style="font-size: 9px; margin: 8px 0 0 0; border-top: 1px solid #000; padding-top: 8px;">
+                    <strong>Software Developed By:</strong><br>
+                    Syed Bilal Ahmed<br>
+                    +92 336 0606905
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
